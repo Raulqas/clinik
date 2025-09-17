@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Стоматологическая клиника «Жемчужина» — Муравленко</title>
+  <meta name="description" content="Стоматологическая клиника «Жемчужина», г. Муравленко. Лечение и протезирование зубов, имплантация, профилактика, детская стоматология. Онлайн‑запись и консультации." />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:title" content="Стоматологическая клиника «Жемчужина» — Муравленко" />
+  <meta property="og:description" content="Современная стоматология в Муравленко. Запишитесь онлайн или по телефону." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    :root{
+      --brand:#0ea5e9; /* сине‑бирюзовый */
+      --ink:#0b1220;   /* тёмный текст */
+      --muted:#5b6b7a; /* приглушённый */
+      --bg:#ffffff;    /* фон */
+      --bg-alt:#f5f8fb;/* светлый фон секций */
+      --ok:#16a34a;    /* зелёный акцент */
+      --warn:#f59e0b;  /* жёлтый акцент */
+      --danger:#ef4444;/* красный */
+      --radius:16px;
+      --shadow:0 10px 30px rgba(11,18,32,.08);
+      --shadow-sm:0 6px 18px rgba(11,18,32,.06);
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,"Noto Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;height:auto;display:block}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--brand);color:#fff;border:none;border-radius:999px;padding:.9rem 1.25rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-sm)}
+    .btn:hover{opacity:.95}
+    .btn.outline{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+    .badge{display:inline-block;background:rgba(14,165,233,.12);color:var(--brand);padding:.25rem .6rem;border-radius:999px;font-weight:600;font-size:.85rem}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #eef2f6;backdrop-filter:saturate(140%) blur(6px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:800}
+    .brand .logo{width:36px;height:36px;border-radius:999px;background:radial-gradient(80% 80% at 30% 20%, #bfe9ff, #7dd3fc 40%, #38bdf8 60%, #0ea5e9);box-shadow:inset 0 2px 6px rgba(0,0,0,.15)}
+    .nav-links{display:flex;gap:1.2rem}
+    .nav-links a{color:var(--ink);font-weight:600}
+    .nav-cta{display:flex;gap:.6rem;align-items:center}
+    .hamburger{display:none;background:none;border:0;font-size:28px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:48px 0}
+    .hero h1{font-size:clamp(28px,3.5vw,44px);line-height:1.15;margin:.25rem 0 .75rem}
+    .hero p{color:var(--muted);font-size:1.05rem}
+    .hero-card{background:var(--bg-alt);padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Features / Services */
+    section{padding:64px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    h2{font-size:clamp(22px,3vw,32px);margin:0}
+    .grid{display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .card h3{margin:.25rem 0 .5rem}
+    .card p{color:var(--muted);margin:0}
+
+    /* Doctors */
+    .doctor{display:flex;gap:16px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:50%;background:#e6f6ff;display:grid;place-items:center;font-weight:800;color:var(--brand)}
+
+    /* Price table */
+    table{width:100%;border-collapse:collapse;border-spacing:0}
+    th,td{padding:14px 12px;text-align:left;border-bottom:1px solid #eef2f6}
+    th{background:var(--bg-alt);font-size:.95rem}
+    .price{white-space:nowrap;font-weight:700}
+
+    /* Testimonials */
+    .quote{font-style:italic;color:#0f172a;background:#fff;border-left:4px solid var(--brand);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+
+    /* CTA & Contact */
+    .cta{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid #dbe3ea;border-radius:12px;font:inherit}
+    textarea{min-height:110px;resize:vertical}
+    .contact-cards{display:grid;gap:16px}
+
+    /* Footer */
+    footer{background:#0b1220;color:#cbd5e1;padding:40px 0;margin-top:40px}
+    footer a{color:#e2efff}
+    .foot-grid{display:grid;gap:20px;grid-template-columns:2fr 1fr 1fr}
+    .copy{margin-top:16px;color:#94a3b8;font-size:.9rem}
+
+    /* Mobile */
+    @media (max-width: 960px){
+      .hero{grid-template-columns:1fr}
+      .cta{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .nav-links{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid #eef2f6;flex-direction:column;padding:12px}
+      .nav-links.open{display:flex}
+      .hamburger{display:block}
+      .nav-cta{display:none}
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.querySelector('#menuBtn');
+      const links = document.querySelector('.nav-links');
+      menuBtn?.addEventListener('click', () => links.classList.toggle('open'));
+
+      const form = document.querySelector('#apptForm');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        // Здесь можно подключить отправку в Telegram Bot API / почту / CRM
+        alert('Спасибо! Мы свяжемся с вами по телефону: ' + (data.phone || '')); 
+        form.reset();
+      });
+    });
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "Стоматологическая клиника \u00ABЖемчужина\u00BB",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "УЛИЦА, ДОМ (уточнить)",
+        "addressLocality": "Муравленко",
+        "addressRegion": "Ямало-Ненецкий автономный округ",
+        "postalCode": "629601",
+        "addressCountry": "RU"
+      },
+      "telephone": "+7 (000) 000-00-00",
+      "url": "https://example.com",
+      "openingHours": "Mo-Fr 09:00-20:00, Sa 10:00-17:00",
+      "logo": "https://example.com/logo.png",
+      "image": "https://example.com/og-image.jpg"
+    }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Жемчужина</span>
+      </a>
+      <nav class="nav-links" aria-label="Главное меню">
+        <a href="#services">Услуги</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#prices">Цены</a>
+        <a href="#promo">Акции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn outline" href="tel:+70000000000" aria-label="Позвонить">+7 (000) 000‑00‑00</a>
+        <a class="btn" href="#form" aria-label="Онлайн‑запись">Записаться</a>
+      </div>
+      <button id="menuBtn" class="hamburger" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="container hero">
+    <div>
+      <span class="badge">Муравленко</span>
+      <h1>Стоматологическая клиника «Жемчужина» — современная забота о вашей улыбке</h1>
+      <p>Лечим бережно и без боли: терапия, ортопедия, имплантация, хирургия, гигиена, детская стоматология. Онлайн‑запись за 30 секунд.</p>
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <a class="btn" href="#form">Онлайн‑запись</a>
+        <a class="btn outline" href="#prices">Смотреть цены</a>
+      </div>
+      <ul style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;padding:0;list-style:none;max-width:640px">
+        <li>✔️ Рентген/КТ</li>
+        <li>✔️ Рассрочка</li>
+        <li>✔️ Гарантия</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1588771930290-24c3c3b3bd6b?q=80&w=1200&auto=format&fit=crop" alt="Стоматологический кабинет" style="border-radius:var(--radius)"/>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" style="background:var(--bg-alt)">
+    <div class="container">
+      <div class="section-title">
+        <h2>Услуги</h2>
+        <span class="badge">Популярное</span>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Лечение кариеса</h3>
+          <p>Современные материалы, анестезия, микроскоп при показаниях. Восстанавливаем форму и цвет.</p>
+        </article>
+        <article class="card">
+          <h3>Профессиональная гигиена</h3>
+          <p>УЗ‑скейлинг, Air‑Flow, полировка и реминерализация. Профилактика заболеваний дёсен.</p>
+        </article>
+        <article class="card">
+          <h3>Имплантация</h3>
+          <p>Надёжные системы имплантов, 3D‑планирование, костная пластика. Под ключ.</p>
+        </article>
+        <article class="card">
+          <h3>Ортопедия</h3>
+          <p>Коронки, виниры, вкладки, съёмные протезы. Эстетика и комфорт.</p>
+        </article>
+        <article class="card">
+          <h3>Ортодонтия</h3>
+          <p>Брекеты и элайнеры для детей и взрослых. Индивидуальные планы лечения.</p>
+        </article>
+        <article class="card">
+          <h3>Детская стоматология</h3>
+          <p>Дружелюбный подход, адаптация, лечение молочных и постоянных зубов.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section id="doctors">
+    <div class="container">
+      <div class="section-title">
+        <h2>Наши врачи</h2>
+        <span class="badge">Опыт и забота</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card doctor">
+          <div class="avatar">АВ</div>
+          <div>
+            <h3>Абдуллаева Виктория</h3>
+            <p>Врач‑стоматолог‑терапевт • 8 лет опыта</p>
+          </div>
+        </div>
+        <div class="card doctor">
+          <div class="avatar">ИС</div>
+          <div>
+            <h3>Иванов Сергей</h3>
+            <p>Хирург‑имплантолог • 10 лет опыта</p>
+          </div>
+        </div>
+        <div class="card doctor">
+          <div class="avatar">КЕ</div>
+          <div>
+            <h3>Ким Елена</h3>
+            <p>Ортодонт • элайнеры и брекеты</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices -->
+  <section id="prices" style="background:var(--bg-alt)">
+    <div class="container">
+      <div class="section-title">
+        <h2>Прайс (основные позиции)</h2>
+        <a class="btn outline" href="#form">Получить полный прайс</a>
+      </div>
+      <div class="card">
+        <table aria-label="Прайс-лист">
+          <thead>
+            <tr>
+              <th>Услуга</th>
+              <th>Описание</th>
+              <th>Цена, ₽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Консультация</td>
+              <td>Осмотр + план лечения</td>
+              <td class="price">0–500</td>
+            </tr>
+            <tr>
+              <td>Пломба</td>
+              <td>Фотополимерный материал</td>
+              <td class="price">3 500–6 500</td>
+            </tr>
+            <tr>
+              <td>Гигиена (комплекс)</td>
+              <td>УЗ + Air‑Flow + полировка</td>
+              <td class="price">4 000–6 000</td>
+            </tr>
+            <tr>
+              <td>Имплантация</td>
+              <td>Имплант + установка (без протеза)</td>
+              <td class="price">45 000–80 000</td>
+            </tr>
+            <tr>
+              <td>Коронка керамическая</td>
+              <td>CEREC/лабораторная</td>
+              <td class="price">18 000–35 000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo -->
+  <section id="promo">
+    <div class="container">
+      <div class="section-title">
+        <h2>Акции и рассрочка</h2>
+        <span class="badge">Выгодно</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>–10% на гигиену</h3>
+          <p>При записи онлайн до конца месяца.</p>
+        </div>
+        <div class="card">
+          <h3>Рассрочка 0–0–6</h3>
+          <p>Без переплат на ортопедию и имплантацию.</p>
+        </div>
+        <div class="card">
+          <h3>Детский приём</h3>
+          <p>Первая адаптация — бесплатно по субботам.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Отзывы пациентов</h2>
+        <span class="badge">4.9/5</span>
+      </div>
+      <div class="grid">
+        <p class="quote">«Спасибо врачам \"Жемчужины\" за аккуратное лечение и подробные объяснения. Всё прошло спокойно, без боли. Советую!» — Анна К.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Form -->
+  <section id="contacts" style="background:var(--bg-alt)">
+    <div class="container cta">
+      <div>
+        <div class="section-title">
+          <h2>Контакты</h2>
+          <span class="badge">Всегда на связи</span>
+        </div>
+        <div class="contact-cards">
+          <div class="card">
+            <strong>Адрес:</strong>
+            <p>г. Муравленко, УЛИЦА, ДОМ (уточнить)</p>
+            <p>Часы работы: пн–пт 09:00–20:00, сб 10:00–17:00</p>
+            <p>Телефон: <a href="tel:+70000000000">+7 (000) 000‑00‑00</a>, Email: <a href="mailto:info@example.com">info@example.com</a></p>
+            <p>
+              <a href="https://wa.me/70000000000" target="_blank" rel="noopener">WhatsApp</a> ·
+              <a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a>
+            </p>
+          </div>
+          <div class="card">
+            <strong>Как добраться:</strong>
+            <p>Парковка у входа. Остановка общественного транспорта — рядом.</p>
+            <div style="aspect-ratio:16/9;background:#e2e8f0;border-radius:12px;overflow:hidden">
+              <!-- Вставьте реальную карту (Яндекс/Google). Пример Яндекс: -->
+              <iframe title="Карта" src="about:blank" style="width:100%;height:100%;border:0"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="form">
+        <div class="section-title" style="margin-bottom:12px">
+          <h2>Онлайн‑запись</h2>
+        </div>
+        <form id="apptForm" class="card" aria-label="Форма записи">
+          <input name="name" type="text" placeholder="Ваше имя" required />
+          <input name="phone" type="tel" placeholder="Телефон" required />
+          <select name="service" required>
+            <option value="" disabled selected>Выберите услугу</option>
+            <option>Консультация</option>
+            <option>Лечение кариеса</option>
+            <option>Гигиена</option>
+            <option>Имплантация</option>
+            <option>Ортодонтия</option>
+            <option>Детская стоматология</option>
+          </select>
+          <textarea name="comment" placeholder="Комментарий (по желанию)"></textarea>
+          <button class="btn" type="submit">Записаться</button>
+          <p style="color:var(--muted);font-size:.9rem;margin:6px 0 0">Нажимая «Записаться», вы соглашаетесь с политикой конфиденциальности.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:6px">
+            <span class="logo" aria-hidden="true"></span>
+            <strong>Жемчужина</strong>
+          </div>
+          <p>Современная стоматология в Муравленко. Работаем по стандартам и с заботой.</p>
+        </div>
+        <div>
+          <strong>Разделы</strong>
+          <ul style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#doctors">Врачи</a></li>
+            <li><a href="#prices">Цены</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Юридическая информация</strong>
+          <ul style="list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px">
+            <li><a href="#">Политика конфиденциальности</a></li>
+            <li><a href="#">Согласие на обработку ПДн</a></li>
+            <li><a href="#">Лицензии</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© <span id="year"></span> «Жемчужина». Все права защищены.</p>
+    </div>
+    <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
